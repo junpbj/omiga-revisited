@@ -1,0 +1,21 @@
+diff --git a/run_mujoco.py b/run_mujoco.py
+index 1c832bb..4c70011 100644
+--- a/run_mujoco.py
++++ b/run_mujoco.py
+@@ -204,6 +204,16 @@ def run(config):
+     # Save results
+     logger.save_result_logs(result_logs)
+ 
++    # final checkpoint for the evaluation under the common protocol (eval_b3c.py):
++    # set B3C_OUT=<dir> to save the policy network, the config and the per-50k in-training evaluations there.
++    if os.environ.get("B3C_OUT"):
++        out = os.environ["B3C_OUT"]; os.makedirs(out, exist_ok=True)
++        torch.save(agent._policy_network.state_dict(), os.path.join(out, "policy_final.pt"))
++        import json as _json
++        _json.dump(dict(config={k: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v)) for k, v in config.items()}, obs_dim=obs_dim, action_dim=action_dim, state_dim=state_dim, n_agents=n_agents,
++                        in_train={k: float(v["log"]["ep_r"]) for k, v in result_logs.items()}), open(os.path.join(out, "run.json"), "w"))
++        open(os.path.join(out, "DONE"), "w").write("done")
++
+     env.close()
+     eval_env.close()
+ 
