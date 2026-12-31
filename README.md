@@ -145,8 +145,8 @@ python analysis/make_table_repro.py       # Table 9 -> paper/tables/table_repro.
 ```
 
 OMIGA's own policy is stored in the checkpoints of step 0 and is evaluated by `scripts/eval_mj200.sh`
-(`results/omiga_eval_mj200*.jsonl`). B3C and OMSD are trained with their authors' code. `reproductions/README.md` gives
-the settings, and `results/repro/` holds the per-seed records.
+(`results/omiga_eval_mj200*.jsonl`). B3C is trained with its authors' code. OMSD uses the authors' models and updates
+with our own driver. `reproductions/README.md` gives the settings, and `results/repro/` holds the per-seed records.
 
 **Table 8 and Fig. 4: critic diagnostics (Appendix E)**
 
